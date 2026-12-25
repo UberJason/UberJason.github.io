@@ -18,7 +18,7 @@
   <!-- Screenshots/website.sh in the app's repository fills in everything between marks like
        the next one. Change captions and picture descriptions there, in frame.swift. -->
   <!-- share -->
-  <meta property="og:image" content="https://uberjason.github.io/WrappedUp/images/share.jpg?v=9361421b">
+  <meta property="og:image" content="https://uberjason.github.io/WrappedUp/images/share.jpg?v=a39a9024">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="WrappedUp: Every gift, from idea to wrapped">
@@ -112,10 +112,9 @@
       color: var(--secondary);
     }
 
-    /* The top: words, and the main list cut off by the edge below it */
+    /* The top: words, and the main list */
     .top {
       background: var(--soft);
-      overflow: hidden;
     }
 
     .top .wrap {
@@ -123,6 +122,7 @@
       justify-items: center;
       gap: 40px;
       padding-top: 48px;
+      padding-bottom: 48px;
       text-align: center;
     }
 
@@ -169,14 +169,10 @@
       border-radius: 27px;
     }
 
-    /* Shows the upper part of a device; the rest is under the card's edge */
-    .cut {
-      overflow: hidden;
-    }
-
-    .top .cut {
-      width: min(300px, 80vw);
-      height: 440px;
+    /* Apple's pictures of its devices are always shown whole, with nothing over them, no
+       shadow and no tilt: https://developer.apple.com/app-store/marketing/guidelines/ */
+    .device {
+      width: min(270px, 80vw);
     }
 
     section {
@@ -195,18 +191,16 @@
       background: var(--card);
       border-radius: 20px;
       padding: 28px 24px;
-      overflow: hidden;
     }
 
     .card h3 {
       margin-bottom: 8px;
     }
 
-    .card .cut {
+    .card .device {
       width: 100%;
       max-width: 264px;
-      height: 400px;
-      margin: 28px auto -28px;
+      margin: 28px auto 0;
     }
 
     .picture-card {
@@ -272,6 +266,7 @@
         align-items: center;
         justify-items: start;
         padding-top: 56px;
+        padding-bottom: 56px;
         text-align: left;
       }
 
@@ -279,10 +274,9 @@
         justify-content: flex-start;
       }
 
-      .top .cut {
+      .top .device {
         width: 100%;
-        max-width: 320px;
-        height: 540px;
+        max-width: 280px;
         justify-self: center;
       }
 
@@ -311,7 +305,7 @@
         <a class="button" href="https://apps.apple.com/app/id6756151758">Download on the App Store</a>
         <p class="secondary">Free for iPhone and iPad. Needs iOS 26 or iPadOS 26.</p>
       </div>
-      <div class="cut"><!-- picture iphone/main-list eager --><picture><source media="(prefers-color-scheme: dark)" srcset="images/iphone-main-list-dark.avif?v=22ac2d84"><img src="images/iphone-main-list-light.avif?v=1f3af3a6" width="600" height="1274" fetchpriority="high" alt="A holiday list: 5 of 9 gifts wrapped up and 12 days to go. Priya and Uncle Leo still need a gift. Below them are Dad’s and Grandma Jo’s gifts, each with its status."></picture><!-- end --></div>
+      <div class="device"><!-- picture iphone/main-list eager --><picture><source media="(prefers-color-scheme: dark)" srcset="images/iphone-main-list-dark.avif?v=4141730c"><img src="images/iphone-main-list-light.avif?v=3e26c545" width="600" height="1244" fetchpriority="high" alt="A holiday list: 5 of 9 gifts wrapped up and 12 days to go. Priya and Uncle Leo still need a gift. Below them are Dad’s and Grandma Jo’s gifts, each with its status."></picture><!-- end --></div>
     </div>
   </header>
 
@@ -324,7 +318,7 @@
             <h3><!-- caption widgets -->See who still needs a gift<!-- end --></h3>
             <p class="secondary">Home Screen widgets show who’s left and how many days you have. On the Lock Screen they show only numbers, never names or gifts.</p>
           </div>
-          <div class="cut"><!-- picture iphone/widgets --><picture><source media="(prefers-color-scheme: dark)" srcset="images/iphone-widgets-dark.avif?v=0279cfbc"><img src="images/iphone-widgets-light.avif?v=bb2dc445" width="600" height="1274" loading="lazy" alt="Three widgets on a Home Screen: 5 of 9 gifts wrapped up, 12 days to go, and the names of the two people who still need a gift."></picture><!-- end --></div>
+          <div class="device"><!-- picture iphone/widgets --><picture><source media="(prefers-color-scheme: dark)" srcset="images/iphone-widgets-dark.avif?v=28286b66"><img src="images/iphone-widgets-light.avif?v=244a7d5b" width="600" height="1244" loading="lazy" alt="Three widgets on a Home Screen: 5 of 9 gifts wrapped up, 12 days to go, and the names of the two people who still need a gift."></picture><!-- end --></div>
         </article>
 
         <article class="card picture-card">
@@ -332,7 +326,7 @@
             <h3><!-- caption reminders -->Reminders before the big day<!-- end --></h3>
             <p class="secondary">Pick a due date, and hear when someone still needs a gift, when to order and when to wrap. Nothing left to do? No reminder.</p>
           </div>
-          <div class="cut"><!-- picture iphone/reminders --><picture><source media="(prefers-color-scheme: dark)" srcset="images/iphone-reminders-dark.avif?v=060ae989"><img src="images/iphone-reminders-light.avif?v=450e28c8" width="600" height="1274" loading="lazy" alt="A gift set called Grandma Jo’s 80th, with a due date and three reminders turned on: Still need a gift, Order soon and Time to wrap."></picture><!-- end --></div>
+          <div class="device"><!-- picture iphone/reminders --><picture><source media="(prefers-color-scheme: dark)" srcset="images/iphone-reminders-dark.avif?v=89bec328"><img src="images/iphone-reminders-light.avif?v=38d87152" width="600" height="1244" loading="lazy" alt="A gift set called Grandma Jo’s 80th, with a due date and three reminders turned on: Still need a gift, Order soon and Time to wrap."></picture><!-- end --></div>
         </article>
 
         <article class="card picture-card">
@@ -340,7 +334,7 @@
             <h3><!-- caption person-history -->Remember what you gave last year<!-- end --></h3>
             <p class="secondary">Everyone has a page with the gifts you gave them before, so you don’t repeat yourself.</p>
           </div>
-          <div class="cut"><!-- picture iphone/person-history --><picture><source media="(prefers-color-scheme: dark)" srcset="images/iphone-person-history-dark.avif?v=4a600491"><img src="images/iphone-person-history-light.avif?v=f26041b8" width="600" height="1274" loading="lazy" alt="Mom’s page: two gifts for now, and under “Given before” the gifts from her birthday and from the last two holidays."></picture><!-- end --></div>
+          <div class="device"><!-- picture iphone/person-history --><picture><source media="(prefers-color-scheme: dark)" srcset="images/iphone-person-history-dark.avif?v=72713620"><img src="images/iphone-person-history-light.avif?v=d171061c" width="600" height="1244" loading="lazy" alt="Mom’s page: two gifts for now, and under “Given before” the gifts from her birthday and from the last two holidays."></picture><!-- end --></div>
         </article>
 
         <article class="card picture-card">
@@ -348,7 +342,7 @@
             <h3><!-- caption gift-photo -->Photos and links for your gifts<!-- end --> <span class="pro">Pro</span></h3>
             <p class="secondary">See what you picked at a glance, and get back to where you found it.</p>
           </div>
-          <div class="cut"><!-- picture iphone/gift-photo --><picture><source media="(prefers-color-scheme: dark)" srcset="images/iphone-gift-photo-dark.avif?v=c223bd2c"><img src="images/iphone-gift-photo-light.avif?v=9d69ef83" width="600" height="1274" loading="lazy" alt="A gift for Grandma Jo: a photo of a green clay teapot, its status, the shop and a link."></picture><!-- end --></div>
+          <div class="device"><!-- picture iphone/gift-photo --><picture><source media="(prefers-color-scheme: dark)" srcset="images/iphone-gift-photo-dark.avif?v=12e0a0fa"><img src="images/iphone-gift-photo-light.avif?v=a9f0bb7d" width="600" height="1244" loading="lazy" alt="A gift for Grandma Jo: a photo of a green clay teapot, its status, the shop and a link."></picture><!-- end --></div>
         </article>
 
         <article class="card picture-card">
@@ -356,7 +350,7 @@
             <h3><!-- caption gift-sets -->A budget for every occasion<!-- end --> <span class="pro">Pro</span></h3>
             <p class="secondary">Make a gift set for each holiday or birthday. That part is free. With Pro, add prices and a budget to see what you’ve spent.</p>
           </div>
-          <div class="cut"><!-- picture iphone/gift-sets --><picture><source media="(prefers-color-scheme: dark)" srcset="images/iphone-gift-sets-dark.avif?v=8861fc75"><img src="images/iphone-gift-sets-light.avif?v=5758b46d" width="600" height="1274" loading="lazy" alt="Gift sets for holidays and birthdays, each with its progress. The current one has $394 of its $450 budget spent."></picture><!-- end --></div>
+          <div class="device"><!-- picture iphone/gift-sets --><picture><source media="(prefers-color-scheme: dark)" srcset="images/iphone-gift-sets-dark.avif?v=ee5ff6a4"><img src="images/iphone-gift-sets-light.avif?v=305b6283" width="600" height="1244" loading="lazy" alt="Gift sets for holidays and birthdays, each with its progress. The current one has $394 of its $450 budget spent."></picture><!-- end --></div>
         </article>
 
         <article class="card picture-card">
@@ -364,7 +358,7 @@
             <h3><!-- caption all-wrapped -->Know when you’re all done<!-- end --></h3>
             <p class="secondary">A present fills in for every gift you finish. After the last one, you can put your feet up.</p>
           </div>
-          <div class="cut"><!-- picture iphone/all-wrapped --><picture><source media="(prefers-color-scheme: dark)" srcset="images/iphone-all-wrapped-dark.avif?v=1ac860e8"><img src="images/iphone-all-wrapped-light.avif?v=78fa5d09" width="600" height="1274" loading="lazy" alt="A big present and the words “That’s everyone”: 9 of 9 gifts are wrapped up, with 12 days to spare."></picture><!-- end --></div>
+          <div class="device"><!-- picture iphone/all-wrapped --><picture><source media="(prefers-color-scheme: dark)" srcset="images/iphone-all-wrapped-dark.avif?v=dd183740"><img src="images/iphone-all-wrapped-light.avif?v=d0784493" width="600" height="1244" loading="lazy" alt="A big present and the words “That’s everyone”: 9 of 9 gifts are wrapped up, with 12 days to spare."></picture><!-- end --></div>
         </article>
       </div>
     </section>
@@ -381,7 +375,7 @@
           <li>Prices and budgets <span class="pro">Pro</span></li>
         </ul>
       </div>
-      <!-- picture ipad/main-list --><picture><source media="(prefers-color-scheme: dark)" srcset="images/ipad-main-list-dark.avif?v=d88ab068"><img src="images/ipad-main-list-light.avif?v=e6d0f5cb" width="1200" height="1588" loading="lazy" alt="WrappedUp on iPad: the list of people and gifts on the left, and Dad’s walnut chess set with its status, shop and history on the right."></picture><!-- end -->
+      <!-- picture ipad/main-list --><picture><source media="(prefers-color-scheme: dark)" srcset="images/ipad-main-list-dark.avif?v=e6a78363"><img src="images/ipad-main-list-light.avif?v=3cf78a53" width="1200" height="1566" loading="lazy" alt="WrappedUp on iPad: the list of people and gifts on the left, and Dad’s walnut chess set with its status, shop and history on the right."></picture><!-- end -->
     </section>
 
     <section aria-labelledby="plans">
@@ -417,7 +411,7 @@
         <a href="privacy.html">Privacy policy</a>
         <a href="support.html">Support</a>
       </nav>
-      <p class="secondary">© 2026 Jason Ji</p>
+      <p class="secondary">© 2026 Jason Ji. iPad and iPhone are trademarks, and App Store and iCloud service marks, of Apple Inc., registered in the U.S. and other countries.</p>
     </div>
   </footer>
 </body>
