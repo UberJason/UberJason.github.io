@@ -185,8 +185,14 @@
     <h2>Your choices</h2>
 
     <h3>Delete something in the app</h3>
-    <p>You can delete a gift, or a person and all their gifts. If iCloud is on, it’s also deleted from iCloud and your other devices the next time they sync.</p>
-    <p>Deleting a note doesn’t erase its text right away. The text stays stored with the gift until you delete the gift. The names of gift sets and statuses you delete may also stay stored, so that your devices agree on what was deleted. To erase those too, delete everything, as described below.</p>
+    <p>You can delete a gift, or a person and all their gifts. If iCloud is on, the deletion reaches iCloud and your other devices as each device syncs. Until then, they can still have what you deleted.</p>
+    <p>What happens to a note you delete depends on your version of WrappedUp:</p>
+    <ul>
+      <li><strong>Later than 1.1.0:</strong> WrappedUp removes the note from what it stores. It keeps a copy in memory so that you can tap Undo. That copy is gone when the Undo message goes away or the app closes.</li>
+      <li><strong>1.1.0 or earlier:</strong> the note’s text stays stored on your devices and in iCloud, even after you update WrappedUp. To erase it, delete the gift or the person it belongs to. If your version lets you delete a gift set, deleting the set with that gift works too.</li>
+    </ul>
+    <p>The names of gift sets and statuses you delete may stay stored, so that your devices agree on what was deleted. To erase those too, delete everything, as described below.</p>
+    <p>Deleting may not remove every trace at once. Leftovers can stay in WrappedUp’s files on your device for a while, and earlier backups of your device can still have what you deleted.</p>
 
     <h3>Turn off iCloud for WrappedUp</h3>
     <ol>
