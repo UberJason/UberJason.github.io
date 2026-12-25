@@ -1,247 +1,424 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WrappedUp - Track Every Gift from Order to Wrap</title>
-    <meta name="description" content="Manage the chaos of gift-giving by tracking every present from order to wrap. Never lose track of your orders with WrappedUp.">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>WrappedUp: Keep Track of Every Gift</title>
+  <meta name="description" content="WrappedUp keeps track of the gifts you’re buying: who they’re for, what’s on its way and what’s left to wrap. Free for iPhone and iPad.">
+  <link rel="canonical" href="https://uberjason.github.io/WrappedUp/">
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="WrappedUp">
+  <meta property="og:title" content="WrappedUp: Keep Track of Every Gift">
+  <meta property="og:description" content="Who they’re for, what’s on its way and what’s left to wrap. Free for iPhone and iPad.">
+  <meta property="og:url" content="https://uberjason.github.io/WrappedUp/">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Screenshots/website.sh in the app's repository fills in everything between marks like
+       the next one. Change captions and picture descriptions there, in frame.swift. -->
+  <!-- share -->
+  <meta property="og:image" content="https://uberjason.github.io/WrappedUp/images/share.jpg?v=9361421b">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WrappedUp: Every gift, from idea to wrapped">
+  <!-- end -->
+  <style>
+    /* The colors are the app's, from Palette.swift */
+    :root {
+      --page: #ffffff;
+      --card: #f2f2f7;
+      --text: #1c1c1e;
+      --secondary: #636366;
+      --accent: #bf3f26;
+      --on-accent: #ffffff;
+      --soft: #fdeee8;
+      --line: #d8d8de;
+    }
 
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            line-height: 1.6;
-            color: #333;
-        }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --page: #000000;
+        --card: #1c1c1e;
+        --text: #f5f5f7;
+        --secondary: #aeaeb2;
+        --accent: #ff9b7a;
+        --on-accent: #2a0e05;
+        --soft: #3a231c;
+        --line: #38383a;
+      }
+    }
 
-        .hero {
-            background: linear-gradient(135deg, #FFB380 0%, #F97C6C 100%);
-            color: white;
-            padding: 80px 20px;
-            text-align: center;
-        }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-        .hero h1 {
-            font-size: 3rem;
-            margin-bottom: 20px;
-            font-weight: 700;
-        }
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
 
-        .hero p {
-            font-size: 1.3rem;
-            margin-bottom: 30px;
-            opacity: 0.9;
-        }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 1.0625rem;
+      line-height: 1.5;
+      color: var(--text);
+      background: var(--page);
+    }
 
-        .cta-button {
-            display: inline-block;
-            background: #F97C6C;
-            color: white;
-            padding: 15px 40px;
-            border-radius: 25px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 1.1rem;
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
 
-        .cta-button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 20px rgba(249, 124, 108, 0.3);
-        }
+    h1, h2, h3 {
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+      text-wrap: balance;
+    }
 
-        .features {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 80px 20px;
-        }
+    h2 {
+      font-size: clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem);
+    }
 
-        .feature {
-            display: flex;
-            align-items: center;
-            margin-bottom: 100px;
-            gap: 60px;
-        }
+    h3 {
+      font-size: 1.375rem;
+    }
 
-        .feature:nth-child(even) {
-            flex-direction: row-reverse;
-        }
+    p, li {
+      text-wrap: pretty;
+    }
 
-        .feature-content {
-            flex: 1;
-        }
+    a {
+      color: var(--accent);
+      text-underline-offset: 3px;
+    }
 
-        .feature-content h2 {
-            font-size: 2.5rem;
-            margin-bottom: 20px;
-            color: #F97C6C;
-        }
+    a:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
 
-        .feature-content p {
-            font-size: 1.2rem;
-            color: #555;
-            line-height: 1.8;
-        }
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
 
-        .feature-image {
-            flex: 1;
-            text-align: center;
-        }
+    .secondary {
+      color: var(--secondary);
+    }
 
-        .feature-image img {
-            max-width: 300px;
-            height: auto;
-            border-radius: 20px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
-        }
+    /* The top: words, and the main list cut off by the edge below it */
+    .top {
+      background: var(--soft);
+      overflow: hidden;
+    }
 
-        .pricing {
-            background: #f8f9fa;
-            padding: 80px 20px;
-            text-align: center;
-        }
+    .top .wrap {
+      display: grid;
+      justify-items: center;
+      gap: 40px;
+      padding-top: 48px;
+      text-align: center;
+    }
 
-        .pricing h2 {
-            font-size: 2.5rem;
-            margin-bottom: 40px;
-            color: #2c3e50;
-        }
+    .name {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
 
-        .pricing-card {
-            max-width: 400px;
-            margin: 0 auto;
-            background: white;
-            padding: 40px;
-            border-radius: 20px;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
-        }
+    .name img {
+      width: 48px;
+      border-radius: 11px;
+    }
 
-        .price {
-            font-size: 3rem;
-            font-weight: 700;
-            color: #007AFF;
-            margin: 20px 0;
-        }
+    h1 {
+      font-size: clamp(2.375rem, 1.6rem + 3.3vw, 3.75rem);
+      margin: 24px 0 16px;
+    }
 
-        .feature-list {
-            text-align: left;
-            margin: 30px 0;
-        }
+    .lead {
+      max-width: 32em;
+      font-size: 1.1875rem;
+    }
 
-        .feature-list li {
-            margin: 15px 0;
-            font-size: 1.1rem;
-            display: flex;
-            align-items: center;
-        }
+    .button {
+      display: inline-block;
+      margin: 28px 0 14px;
+      padding: 15px 30px;
+      border-radius: 27px;
+      background: var(--accent);
+      color: var(--on-accent);
+      font-weight: 600;
+      text-decoration: none;
+    }
 
-        .feature-list li::before {
-            content: "✓";
-            color: #F97C6C;
-            font-weight: bold;
-            margin-right: 10px;
-            font-size: 1.3rem;
-        }
+    .button:hover {
+      text-decoration: underline;
+    }
 
-        footer {
-            background: linear-gradient(135deg, #FFB380 0%, #F97C6C 100%);
-            color: white;
-            text-align: center;
-            padding: 30px 20px;
-        }
+    .button:focus-visible {
+      border-radius: 27px;
+    }
 
-        @media (max-width: 768px) {
-            .hero h1 {
-                font-size: 2rem;
-            }
+    /* Shows the upper part of a device; the rest is under the card's edge */
+    .cut {
+      overflow: hidden;
+    }
 
-            .hero p {
-                font-size: 1.1rem;
-            }
+    .top .cut {
+      width: min(300px, 80vw);
+      height: 440px;
+    }
 
-            .feature {
-                flex-direction: column !important;
-                gap: 30px;
-                margin-bottom: 60px;
-            }
+    section {
+      padding-top: 72px;
+    }
 
-            .feature-content h2 {
-                font-size: 1.8rem;
-            }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+      gap: 20px;
+    }
 
-            .feature-content p {
-                font-size: 1rem;
-            }
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--card);
+      border-radius: 20px;
+      padding: 28px 24px;
+      overflow: hidden;
+    }
 
-            .feature-image img {
-                max-width: 250px;
-            }
-        }
-    </style>
+    .card h3 {
+      margin-bottom: 8px;
+    }
+
+    .card .cut {
+      width: 100%;
+      max-width: 264px;
+      height: 400px;
+      margin: 28px auto -28px;
+    }
+
+    .picture-card {
+      justify-content: space-between;
+    }
+
+    .pro {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 12px;
+      background: var(--soft);
+      color: var(--accent);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: 0;
+      vertical-align: 0.2em;
+    }
+
+    .new {
+      display: grid;
+      gap: 36px;
+      align-items: center;
+    }
+
+    ul {
+      list-style: none;
+      margin-top: 16px;
+    }
+
+    li {
+      padding: 11px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    li:first-child {
+      border-top: 0;
+    }
+
+    .plans {
+      margin: 28px 0 20px;
+    }
+
+    footer {
+      margin-top: 72px;
+      padding: 32px 0 40px;
+      border-top: 1px solid var(--line);
+    }
+
+    footer p + p, footer nav {
+      margin-top: 12px;
+    }
+
+    footer nav a {
+      display: inline-block;
+      padding: 8px 0;
+      margin-right: 24px;
+    }
+
+    @media (min-width: 760px) {
+      .top .wrap {
+        grid-template-columns: 1.25fr 1fr;
+        align-items: center;
+        justify-items: start;
+        padding-top: 56px;
+        text-align: left;
+      }
+
+      .name {
+        justify-content: flex-start;
+      }
+
+      .top .cut {
+        width: 100%;
+        max-width: 320px;
+        height: 540px;
+        justify-self: center;
+      }
+
+      .new {
+        grid-template-columns: 1fr 1.25fr;
+        gap: 48px;
+      }
+
+      section {
+        padding-top: 96px;
+      }
+
+      footer {
+        margin-top: 96px;
+      }
+    }
+  </style>
 </head>
 <body>
-    <section class="hero">
-        <h1>WrappedUp</h1>
-        <p>Manage the chaos of gift-giving by tracking every present from order to wrap</p>
-        <a href="https://apps.apple.com/app/id6756151758" class="cta-button">Download on the App Store</a>
+  <header class="top">
+    <div class="wrap">
+      <div>
+        <p class="name"><img src="icon.png" width="180" height="180" alt="">WrappedUp</p>
+        <h1><!-- caption main-list -->Every gift, from idea to wrapped<!-- end --></h1>
+        <p class="lead">Keep track of the gifts you’re buying: who they’re for, what’s on its way and what’s left to wrap.</p>
+        <a class="button" href="https://apps.apple.com/app/id6756151758">Download on the App Store</a>
+        <p class="secondary">Free for iPhone and iPad. Needs iOS 26 or iPadOS 26.</p>
+      </div>
+      <div class="cut"><!-- picture iphone/main-list eager --><picture><source media="(prefers-color-scheme: dark)" srcset="images/iphone-main-list-dark.avif?v=22ac2d84"><img src="images/iphone-main-list-light.avif?v=1f3af3a6" width="600" height="1274" fetchpriority="high" alt="A holiday list: 5 of 9 gifts wrapped up and 12 days to go. Priya and Uncle Leo still need a gift. Below them are Dad’s and Grandma Jo’s gifts, each with its status."></picture><!-- end --></div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section aria-labelledby="features">
+      <h2 id="features">Ready before the day</h2>
+      <div class="cards plans">
+        <article class="card picture-card">
+          <div>
+            <h3><!-- caption widgets -->See who still needs a gift<!-- end --></h3>
+            <p class="secondary">Home Screen widgets show who’s left and how many days you have. On the Lock Screen they show only numbers, never names or gifts.</p>
+          </div>
+          <div class="cut"><!-- picture iphone/widgets --><picture><source media="(prefers-color-scheme: dark)" srcset="images/iphone-widgets-dark.avif?v=0279cfbc"><img src="images/iphone-widgets-light.avif?v=bb2dc445" width="600" height="1274" loading="lazy" alt="Three widgets on a Home Screen: 5 of 9 gifts wrapped up, 12 days to go, and the names of the two people who still need a gift."></picture><!-- end --></div>
+        </article>
+
+        <article class="card picture-card">
+          <div>
+            <h3><!-- caption reminders -->Reminders before the big day<!-- end --></h3>
+            <p class="secondary">Pick a due date, and hear when someone still needs a gift, when to order and when to wrap. Nothing left to do? No reminder.</p>
+          </div>
+          <div class="cut"><!-- picture iphone/reminders --><picture><source media="(prefers-color-scheme: dark)" srcset="images/iphone-reminders-dark.avif?v=060ae989"><img src="images/iphone-reminders-light.avif?v=450e28c8" width="600" height="1274" loading="lazy" alt="A gift set called Grandma Jo’s 80th, with a due date and three reminders turned on: Still need a gift, Order soon and Time to wrap."></picture><!-- end --></div>
+        </article>
+
+        <article class="card picture-card">
+          <div>
+            <h3><!-- caption person-history -->Remember what you gave last year<!-- end --></h3>
+            <p class="secondary">Everyone has a page with the gifts you gave them before, so you don’t repeat yourself.</p>
+          </div>
+          <div class="cut"><!-- picture iphone/person-history --><picture><source media="(prefers-color-scheme: dark)" srcset="images/iphone-person-history-dark.avif?v=4a600491"><img src="images/iphone-person-history-light.avif?v=f26041b8" width="600" height="1274" loading="lazy" alt="Mom’s page: two gifts for now, and under “Given before” the gifts from her birthday and from the last two holidays."></picture><!-- end --></div>
+        </article>
+
+        <article class="card picture-card">
+          <div>
+            <h3><!-- caption gift-photo -->Photos and links for your gifts<!-- end --> <span class="pro">Pro</span></h3>
+            <p class="secondary">See what you picked at a glance, and get back to where you found it.</p>
+          </div>
+          <div class="cut"><!-- picture iphone/gift-photo --><picture><source media="(prefers-color-scheme: dark)" srcset="images/iphone-gift-photo-dark.avif?v=c223bd2c"><img src="images/iphone-gift-photo-light.avif?v=9d69ef83" width="600" height="1274" loading="lazy" alt="A gift for Grandma Jo: a photo of a green clay teapot, its status, the shop and a link."></picture><!-- end --></div>
+        </article>
+
+        <article class="card picture-card">
+          <div>
+            <h3><!-- caption gift-sets -->A budget for every occasion<!-- end --> <span class="pro">Pro</span></h3>
+            <p class="secondary">Make a gift set for each holiday or birthday. That part is free. With Pro, add prices and a budget to see what you’ve spent.</p>
+          </div>
+          <div class="cut"><!-- picture iphone/gift-sets --><picture><source media="(prefers-color-scheme: dark)" srcset="images/iphone-gift-sets-dark.avif?v=8861fc75"><img src="images/iphone-gift-sets-light.avif?v=5758b46d" width="600" height="1274" loading="lazy" alt="Gift sets for holidays and birthdays, each with its progress. The current one has $394 of its $450 budget spent."></picture><!-- end --></div>
+        </article>
+
+        <article class="card picture-card">
+          <div>
+            <h3><!-- caption all-wrapped -->Know when you’re all done<!-- end --></h3>
+            <p class="secondary">A present fills in for every gift you finish. After the last one, you can put your feet up.</p>
+          </div>
+          <div class="cut"><!-- picture iphone/all-wrapped --><picture><source media="(prefers-color-scheme: dark)" srcset="images/iphone-all-wrapped-dark.avif?v=1ac860e8"><img src="images/iphone-all-wrapped-light.avif?v=78fa5d09" width="600" height="1274" loading="lazy" alt="A big present and the words “That’s everyone”: 9 of 9 gifts are wrapped up, with 12 days to spare."></picture><!-- end --></div>
+        </article>
+      </div>
     </section>
 
-    <section class="features">
-        <div class="feature">
-            <div class="feature-content">
-                <h2>Never lose track of your orders</h2>
-                <p>Ordered gifts from multiple stores? Waiting on deliveries? Wrapped Up keeps everything organized so you know exactly what's arriving, what needs wrapping, and what's ready to give.</p>
-            </div>
-            <div class="feature-image">
-                <img src="1.png" alt="WrappedUp Summary Dashboard">
-            </div>
-        </div>
-
-        <div class="feature">
-            <div class="feature-content">
-                <h2>Track every step</h2>
-                <p>Mark each gift's status: Idea → Ordered → Received → Wrapped. Always know what's still in transit, what just arrived, and what's ready under the tree.</p>
-            </div>
-            <div class="feature-image">
-                <img src="2.png" alt="Gift Tracking Progress">
-            </div>
-        </div>
-
-        <div class="feature">
-            <div class="feature-content">
-                <h2>Add important details</h2>
-                <p>Track order numbers, delivery dates, store locations, or where you hid that wrapped present. Notes keep the crucial details at your fingertips.</p>
-            </div>
-            <div class="feature-image">
-                <img src="3.png" alt="Gift Details and History">
-            </div>
-        </div>
-
-        <div class="feature">
-            <div class="feature-content">
-                <h2>Manage gifts for everyone</h2>
-                <p>Create profiles for family, friends, and colleagues. See all their gifts at a glance and never wonder "did I already buy something for Mom?" Stay in control whether you're managing holiday shopping for a big family or just tracking a few birthday presents.</p>
-            </div>
-            <div class="feature-image">
-                <img src="1.png" alt="Manage Multiple People">
-            </div>
-        </div>
+    <section class="new" aria-labelledby="new">
+      <div>
+        <h2 id="new">New in version 2.0</h2>
+        <ul>
+          <li>An iPad app, with your list beside the open gift</li>
+          <li>Due dates for gift sets, and reminders</li>
+          <li>Widgets for the Home Screen and Lock Screen</li>
+          <li>Past gifts on each person’s page</li>
+          <li>Photos of gifts <span class="pro">Pro</span></li>
+          <li>Prices and budgets <span class="pro">Pro</span></li>
+        </ul>
+      </div>
+      <!-- picture ipad/main-list --><picture><source media="(prefers-color-scheme: dark)" srcset="images/ipad-main-list-dark.avif?v=d88ab068"><img src="images/ipad-main-list-light.avif?v=e6d0f5cb" width="1200" height="1588" loading="lazy" alt="WrappedUp on iPad: the list of people and gifts on the left, and Dad’s walnut chess set with its status, shop and history on the right."></picture><!-- end -->
     </section>
 
-    <section style="background: linear-gradient(135deg, #FFB380 0%, #F97C6C 100%); color: white; padding: 60px 20px; text-align: center;">
-        <div style="max-width: 800px; margin: 0 auto;">
-            <h2 style="font-size: 2.5rem; margin-bottom: 20px;">Unlock Unlimited Gift Tracking</h2>
-            <p style="font-size: 1.2rem; opacity: 0.9; margin-bottom: 30px;">Upgrade to Pro for unlimited people and gifts, detailed notes and links, and custom statuses to make the app truly yours.</p>
-            <img src="4.png" alt="WrappedUp Pro Features" style="max-width: 300px; border-radius: 20px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);">
+    <section aria-labelledby="plans">
+      <h2 id="plans">Free to use. Pay once for more.</h2>
+      <div class="cards plans">
+        <div class="card">
+          <h3>Free</h3>
+          <ul>
+            <li>Up to 3 people</li>
+            <li>1 gift per person in each gift set</li>
+            <li>Gift sets, reminders and widgets</li>
+            <li>Sync through your own iCloud</li>
+          </ul>
         </div>
+        <div class="card">
+          <h3>Pro, $4.99 once</h3>
+          <ul>
+            <li>As many people and gifts as you like</li>
+            <li>Prices and budgets</li>
+            <li>Photos, links and notes</li>
+            <li>Your own statuses</li>
+          </ul>
+        </div>
+      </div>
+      <p class="secondary">You buy Pro in the app. It isn’t a subscription. $4.99 is the US price; it can differ in other countries.</p>
     </section>
+  </main>
 
-    <footer>
-        <p>&copy; 2025 Jason Ji. All rights reserved.</p>
-    </footer>
+  <footer>
+    <div class="wrap">
+      <p>No ads and no tracking. Your lists stay on your device and in your own iCloud.</p>
+      <nav aria-label="More about WrappedUp">
+        <a href="privacy.html">Privacy policy</a>
+        <a href="support.html">Support</a>
+      </nav>
+      <p class="secondary">© 2026 Jason Ji</p>
+    </div>
+  </footer>
 </body>
 </html>
